@@ -571,6 +571,32 @@ a.anchor {
     margin-right: 0;
 }
 
+/* Doxygen places search in the project title row when DISABLE_INDEX is enabled. */
+#titlearea:has(#MSearchBox) {
+    flex-grow: 1;
+}
+
+#titlearea:has(#MSearchBox) > table {
+    width: 100%;
+}
+
+#projectrow:has(> td > #MSearchBox) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+#projectrow > td:has(> #MSearchBox) {
+    margin-inline-start: auto;
+    max-width: 100%;
+}
+
+#titlearea #MSearchBox {
+    right: auto;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
 @media (min-width: 768px) {
     .sm-dox li {
         padding: 0;
@@ -756,6 +782,10 @@ html.dark-mode iframe#MSearchResults {
         margin-top: var(--spacing-medium);
         margin-bottom: var(--spacing-medium);
         width: calc(100vw - 30px);
+    }
+
+    #projectrow > td:has(> #MSearchBox), #titlearea #MSearchBox {
+        width: 100%;
     }
 
     #main-menu > li:last-child {
