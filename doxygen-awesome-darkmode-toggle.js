@@ -84,6 +84,20 @@ class DoxygenAwesomeDarkModeToggle extends HTMLElement {
     constructor() {
         super();
         this.onclick=this.toggleDarkMode
+        this.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault()
+                if (!event.repeat) this.click()
+            }
+        })
+    }
+
+    connectedCallback() {
+        this.setAttribute("role", "button")
+        if (!this.hasAttribute("tabindex")) this.tabIndex = 0
+        if (!this.hasAttribute("aria-label")) {
+            this.setAttribute("aria-label", this.title || DoxygenAwesomeDarkModeToggle.title)
+        }
     }
 
     /**
